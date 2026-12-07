@@ -1,0 +1,451 @@
+{
+  "protocol": {
+    "n_cal": 40,
+    "z_thresh": 3.0,
+    "alpha_speed": 1.0,
+    "huber_c": 2.5,
+    "mc_trials": 20
+  },
+  "main_comparison": [
+    {
+      "Subset": "PVS_1",
+      "Peak-Z_BAcc": 84.68,
+      "Peak-Z_F1": 81.91,
+      "Peak-Z_FAR": 0.0,
+      "Peak-Z_AUC": 96.71,
+      "RMS-3s_BAcc": 89.55,
+      "RMS-3s_F1": 88.33,
+      "RMS-3s_FAR": 0.0,
+      "RMS-3s_AUC": 97.25,
+      "BP-ZScore_BAcc": 80.4,
+      "BP-ZScore_F1": 75.63,
+      "BP-ZScore_FAR": 0.0,
+      "BP-ZScore_AUC": 97.01,
+      "FFT-3s_BAcc": 86.94,
+      "FFT-3s_F1": 84.97,
+      "FFT-3s_FAR": 0.0,
+      "FFT-3s_AUC": 95.95,
+      "RS-RQI_BAcc": 98.95,
+      "RS-RQI_F1": 99.29,
+      "RS-RQI_FAR": 1.15,
+      "RS-RQI_AUC": 99.94
+    },
+    {
+      "Subset": "PVS_2",
+      "Peak-Z_BAcc": 79.29,
+      "Peak-Z_F1": 74.12,
+      "Peak-Z_FAR": 0.47,
+      "Peak-Z_AUC": 97.85,
+      "RMS-3s_BAcc": 89.38,
+      "RMS-3s_F1": 88.26,
+      "RMS-3s_FAR": 0.47,
+      "RMS-3s_AUC": 98.41,
+      "BP-ZScore_BAcc": 86.12,
+      "BP-ZScore_F1": 84.05,
+      "BP-ZScore_FAR": 0.47,
+      "BP-ZScore_AUC": 98.08,
+      "FFT-3s_BAcc": 81.31,
+      "FFT-3s_F1": 77.01,
+      "FFT-3s_FAR": 0.0,
+      "FFT-3s_AUC": 97.12,
+      "RS-RQI_BAcc": 97.24,
+      "RS-RQI_F1": 97.26,
+      "RS-RQI_FAR": 0.47,
+      "RS-RQI_AUC": 99.61
+    },
+    {
+      "Subset": "PVS_3",
+      "Peak-Z_BAcc": 82.41,
+      "Peak-Z_F1": 78.92,
+      "Peak-Z_FAR": 0.61,
+      "Peak-Z_AUC": 97.99,
+      "RMS-3s_BAcc": 84.57,
+      "RMS-3s_F1": 81.76,
+      "RMS-3s_FAR": 0.0,
+      "RMS-3s_AUC": 98.15,
+      "BP-ZScore_BAcc": 74.91,
+      "BP-ZScore_F1": 66.5,
+      "BP-ZScore_FAR": 0.0,
+      "BP-ZScore_AUC": 98.03,
+      "FFT-3s_BAcc": 84.08,
+      "FFT-3s_F1": 81.32,
+      "FFT-3s_FAR": 0.61,
+      "FFT-3s_AUC": 97.3,
+      "RS-RQI_BAcc": 98.51,
+      "RS-RQI_F1": 98.49,
+      "RS-RQI_FAR": 0.0,
+      "RS-RQI_AUC": 99.48
+    },
+    {
+      "Subset": "PVS_4",
+      "Peak-Z_BAcc": 80.5,
+      "Peak-Z_F1": 75.78,
+      "Peak-Z_FAR": 0.0,
+      "Peak-Z_AUC": 98.04,
+      "RMS-3s_BAcc": 89.25,
+      "RMS-3s_F1": 87.96,
+      "RMS-3s_FAR": 0.0,
+      "RMS-3s_AUC": 98.27,
+      "BP-ZScore_BAcc": 84.12,
+      "BP-ZScore_F1": 81.13,
+      "BP-ZScore_FAR": 0.0,
+      "BP-ZScore_AUC": 98.26,
+      "FFT-3s_BAcc": 91.12,
+      "FFT-3s_F1": 90.26,
+      "FFT-3s_FAR": 0.0,
+      "FFT-3s_AUC": 97.81,
+      "RS-RQI_BAcc": 99.5,
+      "RS-RQI_F1": 99.5,
+      "RS-RQI_FAR": 0.0,
+      "RS-RQI_AUC": 99.47
+    },
+    {
+      "Subset": "PVS_7",
+      "Peak-Z_BAcc": 87.83,
+      "Peak-Z_F1": 86.14,
+      "Peak-Z_FAR": 0.0,
+      "Peak-Z_AUC": 95.44,
+      "RMS-3s_BAcc": 88.22,
+      "RMS-3s_F1": 86.65,
+      "RMS-3s_FAR": 0.0,
+      "RMS-3s_AUC": 95.52,
+      "BP-ZScore_BAcc": 85.86,
+      "BP-ZScore_F1": 83.54,
+      "BP-ZScore_FAR": 0.0,
+      "BP-ZScore_AUC": 95.02,
+      "FFT-3s_BAcc": 86.55,
+      "FFT-3s_F1": 85.25,
+      "FFT-3s_FAR": 1.78,
+      "FFT-3s_AUC": 94.07,
+      "RS-RQI_BAcc": 98.69,
+      "RS-RQI_F1": 98.67,
+      "RS-RQI_FAR": 0.0,
+      "RS-RQI_AUC": 99.5
+    },
+    {
+      "Subset": "Average",
+      "Peak-Z_BAcc": 82.94,
+      "Peak-Z_F1": 79.37,
+      "Peak-Z_FAR": 0.22,
+      "Peak-Z_AUC": 97.21,
+      "RMS-3s_BAcc": 88.19,
+      "RMS-3s_F1": 86.59,
+      "RMS-3s_FAR": 0.09,
+      "RMS-3s_AUC": 97.52,
+      "BP-ZScore_BAcc": 82.28,
+      "BP-ZScore_F1": 78.17,
+      "BP-ZScore_FAR": 0.09,
+      "BP-ZScore_AUC": 97.28,
+      "FFT-3s_BAcc": 86.0,
+      "FFT-3s_F1": 83.76,
+      "FFT-3s_FAR": 0.48,
+      "FFT-3s_AUC": 96.45,
+      "RS-RQI_BAcc": 98.58,
+      "RS-RQI_F1": 98.64,
+      "RS-RQI_FAR": 0.32,
+      "RS-RQI_AUC": 99.6
+    }
+  ],
+  "speed_stratified": {
+    "Low (7-30)": {
+      "n_total": 1624,
+      "n_good": 47,
+      "n_deg": 1577,
+      "Peak-Z": {
+        "recall_deg": 61.7,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": 80.85
+      },
+      "RMS-3s": {
+        "recall_deg": 73.68,
+        "specificity_good": 97.87,
+        "far": 2.13,
+        "bacc": 85.78
+      },
+      "BP-ZScore": {
+        "recall_deg": 61.19,
+        "specificity_good": 97.87,
+        "far": 2.13,
+        "bacc": 79.53
+      },
+      "FFT-3s": {
+        "recall_deg": 69.31,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": 84.66
+      },
+      "RS-RQI": {
+        "recall_deg": 97.34,
+        "specificity_good": 93.62,
+        "far": 6.38,
+        "bacc": 95.48
+      }
+    },
+    "Med (30-50)": {
+      "n_total": 336,
+      "n_good": 104,
+      "n_deg": 232,
+      "Peak-Z": {
+        "recall_deg": 97.84,
+        "specificity_good": 98.08,
+        "far": 1.92,
+        "bacc": 97.96
+      },
+      "RMS-3s": {
+        "recall_deg": 99.14,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": 99.57
+      },
+      "BP-ZScore": {
+        "recall_deg": 93.53,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": 96.77
+      },
+      "FFT-3s": {
+        "recall_deg": 98.71,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": 99.35
+      },
+      "RS-RQI": {
+        "recall_deg": 99.57,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": 99.78
+      }
+    },
+    "High (>50)": {
+      "n_total": 748,
+      "n_good": 748,
+      "n_deg": 0,
+      "Peak-Z": {
+        "recall_deg": null,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": null
+      },
+      "RMS-3s": {
+        "recall_deg": null,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": null
+      },
+      "BP-ZScore": {
+        "recall_deg": null,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": null
+      },
+      "FFT-3s": {
+        "recall_deg": null,
+        "specificity_good": 99.47,
+        "far": 0.53,
+        "bacc": null
+      },
+      "RS-RQI": {
+        "recall_deg": null,
+        "specificity_good": 100.0,
+        "far": 0.0,
+        "bacc": null
+      }
+    }
+  },
+  "bump_vs_rough": {
+    "Smooth Asphalt": {
+      "n": 1087,
+      "kurtosis_median": -0.071,
+      "kurtosis_iqr": 0.613,
+      "rs_rqi_median": -1.833
+    },
+    "Cobblestone": {
+      "n": 996,
+      "kurtosis_median": -0.058,
+      "kurtosis_iqr": 0.597,
+      "rs_rqi_median": -0.553
+    },
+    "Speed Bump": {
+      "n": 31,
+      "kurtosis_median": 0.882,
+      "kurtosis_iqr": 1.39,
+      "rs_rqi_median": -1.117
+    },
+    "mannwhitney_bump_gt_cobble_kurtosis_p": 1.6681670857117093e-09
+  },
+  "stress_test_sigma": {
+    "sigma_grid": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      15.0,
+      20.0
+    ],
+    "bacc": {
+      "Peak-Z": [
+        82.94,
+        83.24,
+        78.77,
+        69.29,
+        64.4,
+        61.47,
+        57.57,
+        54.61
+      ],
+      "RMS-3s": [
+        88.19,
+        88.44,
+        88.21,
+        85.81,
+        80.69,
+        73.63,
+        58.1,
+        52.08
+      ],
+      "BP-ZScore": [
+        82.28,
+        83.04,
+        83.22,
+        80.72,
+        75.73,
+        69.76,
+        58.38,
+        53.21
+      ],
+      "FFT-3s": [
+        86.0,
+        85.78,
+        84.96,
+        81.7,
+        76.43,
+        70.16,
+        58.9,
+        53.85
+      ],
+      "RS-RQI": [
+        98.58,
+        98.81,
+        98.7,
+        98.35,
+        97.09,
+        96.15,
+        92.03,
+        86.06
+      ]
+    },
+    "f1": {
+      "Peak-Z": [
+        79.37,
+        79.79,
+        72.89,
+        55.29,
+        44.63,
+        37.35,
+        26.35,
+        16.74
+      ],
+      "RMS-3s": [
+        86.59,
+        86.92,
+        86.62,
+        83.4,
+        75.56,
+        62.94,
+        26.6,
+        7.93
+      ],
+      "BP-ZScore": [
+        78.17,
+        79.32,
+        79.64,
+        75.84,
+        67.05,
+        54.72,
+        26.98,
+        11.55
+      ],
+      "FFT-3s": [
+        83.76,
+        83.46,
+        82.32,
+        77.62,
+        68.78,
+        56.19,
+        29.68,
+        14.83
+      ],
+      "RS-RQI": [
+        98.64,
+        98.91,
+        98.84,
+        98.4,
+        96.92,
+        95.71,
+        90.44,
+        80.89
+      ]
+    }
+  },
+  "stress_test_pout": {
+    "pout_grid": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2
+    ],
+    "bacc": {
+      "Peak-Z": [
+        82.94,
+        50.45,
+        52.1,
+        59.43,
+        66.14,
+        69.07,
+        71.59
+      ],
+      "RMS-3s": [
+        88.19,
+        79.21,
+        73.45,
+        65.92,
+        61.22,
+        58.91,
+        57.36
+      ],
+      "BP-ZScore": [
+        82.28,
+        74.47,
+        69.86,
+        64.01,
+        60.07,
+        57.85,
+        55.74
+      ],
+      "FFT-3s": [
+        86.0,
+        77.49,
+        71.59,
+        64.37,
+        59.47,
+        57.24,
+        55.48
+      ],
+      "RS-RQI": [
+        98.58,
+        98.03,
+        97.54,
+        94.26,
+        88.47,
+        85.68,
+        87.38
+      ]
+    }
+  }
+}

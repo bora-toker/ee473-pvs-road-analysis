@@ -1,0 +1,6 @@
+subset,raw_samples,est_fs_hz,nan_samples,standstill_samples_lt_2ms,speed_kmh_p05,speed_kmh_median,speed_kmh_p95,speed_kmh_max,raw_windows,dropped_nan_wins,dropped_flatline_wins,dropped_slow_wins,valid_windows,retained_pct,mean_label_purity_pct,good_windows,regular_windows,bad_windows,bump_windows
+PVS_1,144036,100.0,0,17036,0.02,23.83,86.84,96.75,720,0,0,85,635,88.19,96.39,214,322,99,25
+PVS_2,124684,100.0,0,6584,6.94,24.09,73.84,77.73,623,0,0,32,591,94.86,96.75,254,189,148,16
+PVS_3,105816,100.0,0,11616,0.03,25.72,78.9,84.59,529,0,0,57,472,89.22,97.71,203,230,39,5
+PVS_4,132492,100.0,0,9692,3.42,26.75,86.89,95.53,662,0,0,43,619,93.5,96.82,219,309,91,25
+PVS_7,128548,100.0,0,10848,0.16,28.38,88.43,92.49,642,0,0,51,591,92.06,97.3,209,315,67,21

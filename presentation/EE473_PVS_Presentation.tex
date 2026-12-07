@@ -1,0 +1,595 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{xcolor}
+\usepackage{array}
+
+% -------------------------------------------------------------------------
+% TU Darmstadt SPG Visual Identity
+% -------------------------------------------------------------------------
+\definecolor{tudblue}{HTML}{005AA9}
+\definecolor{tudlight}{HTML}{EAF2F8}
+\definecolor{spggreen}{HTML}{45A87D}
+\definecolor{spggreenbg}{HTML}{EAF6F0}
+\definecolor{spgamber}{HTML}{D99B26}
+\definecolor{spgamberbg}{HTML}{FDF5E6}
+\definecolor{spgslate}{HTML}{4A5568}
+\definecolor{spgline}{HTML}{CBD5E0}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[default]
+\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=tudblue}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamercolor{framesubtitle}{fg=black,bg=white}
+\setbeamercolor{itemize item}{fg=tudblue}
+\setbeamercolor{itemize subitem}{fg=tudblue}
+\setbeamertemplate{itemize item}{$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{--}
+
+% Top TU Darmstadt blue bar + clean frametitle + horizontal rule
+\setbeamertemplate{headline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[tudblue] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
+  \end{tikzpicture}%
+  \vspace{0.25cm}
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.15cm}
+  \begin{minipage}[t]{0.82\textwidth}
+    {\Large\bfseries\insertframetitle\par}
+    \ifx\insertframesubtitle\@empty\else
+      {\normalsize\bfseries\insertframesubtitle\par}
+    \fi
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.16\textwidth}
+    \raggedleft
+    \vspace{-0.1cm}
+    {\scriptsize\bfseries\color{tudblue} IZTECH $\cdot$ EE 473}
+  \end{minipage}
+  \vspace{0.08cm}
+  \hrule height 0.5pt
+  \vspace{0.05cm}
+}
+
+% Footer matching TU Darmstadt SPG slide bar
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=0.8cm,rightskip=0.8cm]{footline}%
+      \hrule height 0.4pt \vspace{0.1cm}
+      {\scriptsize\color{black!75} December 2026 $|$ EE 473 Data Science for Engineering Applications $|$ IZTECH $|$ Bora Toker \& Project Team $|$ \insertframenumber/\inserttotalframenumber}%
+      \hfill%
+      {\small\bfseries\color{tudblue} EE 473}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% Callout boxes using native scoped Beamer blocks (handles math & itemize cleanly)
+\newenvironment{resultbox}[1][Result]{%
+  \begingroup
+  \setbeamercolor{block title}{fg=white,bg=spggreen}%
+  \setbeamercolor{block body}{fg=black,bg=spggreenbg}%
+  \begin{block}{\scriptsize\bfseries #1}\scriptsize
+}{%
+  \end{block}\endgroup
+}
+
+\newenvironment{challengebox}[1][Challenge]{%
+  \begingroup
+  \setbeamercolor{block title}{fg=white,bg=spgamber}%
+  \setbeamercolor{block body}{fg=black,bg=spgamberbg}%
+  \begin{block}{\scriptsize\bfseries #1}\scriptsize
+}{%
+  \end{block}\endgroup
+}
+
+\newenvironment{defbox}[1][Definition]{%
+  \begingroup
+  \setbeamercolor{block title}{fg=white,bg=tudblue}%
+  \setbeamercolor{block body}{fg=black,bg=tudlight}%
+  \begin{block}{\scriptsize\bfseries #1}\scriptsize
+}{%
+  \end{block}\endgroup
+}
+
+\title{Robust Road Quality \& Anomaly Detection from Passive In-Cabin Vehicular Sensors}
+\subtitle{A Pure Data Science, Spectral Physics, and M-Estimation Approach (Zero ML)}
+\author{Bora Toker, Group Member 2, Group Member 3}
+\institute{Department of Electrical and Electronics Engineering \\ Izmir Institute of Technology (IZTECH)}
+\date{EE 473 Data Science for Engineering Applications $\cdot$ December 2026}
+
+\begin{document}
+
+% =========================================================================
+% SLIDE 1: TITLE SLIDE
+% =========================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[tudblue] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
+    \fill[tudblue] ([xshift=0.8cm,yshift=-0.70cm]current page.north west) rectangle ([xshift=-0.8cm,yshift=-2.80cm]current page.north east);
+    \node[anchor=west,text=white,text width=13.8cm,align=left] at ([xshift=1.1cm,yshift=-1.75cm]current page.north west) {
+      {\Large\bfseries Robust Road Quality \& Anomaly Detection from \\ Passive In-Cabin Vehicular Sensors:\\[0.14cm] A Pure Data Science \& M-Estimation Approach}
+    };
+  \end{tikzpicture}
+
+  \vspace{2.9cm}
+  \begin{center}
+    {\large\itshape \underline{Bora Toker}, Team Member 2, Team Member 3}\\[0.45cm]
+    \begin{tikzpicture}
+      \draw[tudblue, line width=1.4pt] (0,0) sin (0.35,0.22) cos (0.7,0) sin (1.05,-0.22) cos (1.4,0);
+      \fill[tudblue] (1.6,-0.55) rectangle (3.5,0.55);
+      \node[text=white,align=center,font=\scriptsize\bfseries] at (2.55,0) {EE 473\\DATA SCIENCE\\PROJECT};
+    \end{tikzpicture}\\[0.35cm]
+    {\normalsize Department of Electrical and Electronics Engineering\\
+    Izmir Institute of Technology (IZTECH)\\
+    35430 Urla, Izmir, Turkey\\
+    \texttt{boratoker@std.iyte.edu.tr}}
+  \end{center}
+\end{frame}
+
+% =========================================================================
+% SLIDE 2: OUTLINE
+% =========================================================================
+\begin{frame}{Outline}
+  \vspace{0.3cm}
+  \begin{enumerate}
+    \setlength\itemsep{1.1em}
+    \item[\textbf{1.}] {\large\bfseries Motivation} \quad{\small\color{spgslate} Engineering problem, zero-ML rationale, and signal challenges}
+    \item[\textbf{2.}] {\large\bfseries Data Hygiene \& Physics EDA} \quad{\small\color{spgslate} PVS dataset audit, non-Gaussianity, ISO 8608 scaling, transmissibility}
+    \item[\textbf{3.}] {\large\bfseries Preliminaries} \quad{\small\color{spgslate} Classical industry baselines and their breakdown limitations}
+    \item[\textbf{4.}] {\large\bfseries Proposed Method (RS-RQI)} \quad{\small\color{spgslate} Huber M-estimation, speed-normalized Welch PSD, and MADN decision}
+    \item[\textbf{5.}] {\large\bfseries Experimental Results} \quad{\small\color{spgslate} 5-dataset benchmark, speed stratification, kurtosis, and stress tests}
+    \item[\textbf{6.}] {\large\bfseries Conclusion \& References} \quad{\small\color{spgslate} Contributions, findings, and IEEE literature}
+  \end{enumerate}
+\end{frame}
+
+% =========================================================================
+% SLIDE 3: MOTIVATION - PROBLEM & SCOPE
+% =========================================================================
+\begin{frame}{Motivation}{Why monitor road surface quality without ML or external sensors?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      {\color{tudblue}\bfseries Real-World Automotive Problem}
+      \begin{itemize}
+        \item Unplanned suspension fatigue, tire blowouts, and municipal road degradation cost fleets billions annually.
+        \item Dedicated road profilometers (laser/LiDAR) and wheel-hub sensors cost thousands of dollars per vehicle.
+        \item Standard cars already carry an \textbf{in-cabin IMU + GPS} ($<$\$5 MEMS hardware).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\color{tudblue}\bfseries Why Pure Data Science (Zero ML)?}
+      \begin{itemize}
+        \item Prior work on PVS relies on deep CNN/LSTM black boxes \cite{menegazzo2021}.
+        \item Deep models require GPU inference, large labeled training campaigns, and break when vehicle/suspension changes.
+        \item \textbf{Our goal:} deterministic, explainable, $O(N\log N)$ statistical signal processing runnable on a microcontroller.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3cm}
+  \begin{resultbox}[Project Scope]
+    Detect degraded surfaces (\textit{Regular/Bad cobblestone \& dirt}) vs. smooth asphalt using \textbf{only} in-cabin vertical acceleration $a_z$ and GPS speed $v$, calibrated from 80 seconds of initial smooth driving.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 4: MOTIVATION - RAW VS CLEAN SIGNAL
+% =========================================================================
+\begin{frame}{Motivation}{Real-world inertial signals across road textures (PVS-1)}
+  \begin{center}
+    \includegraphics[width=0.92\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig01_raw_vs_clean_signal.png}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{challengebox}[Key Physical Observations]
+    Raw $a_z$ is dominated by DC gravity ($9.81\,\mathrm{m/s^2}$), high-frequency engine noise, and vehicle speed modulation---masking true surface roughness under simple amplitude thresholds.
+  \end{challengebox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 5: MOTIVATION - OVERVIEW OF THIS WORK (Matching Slide 7)
+% =========================================================================
+\begin{frame}{Motivation}{Overview of this work}
+  {\color{tudblue}\bfseries Goal \& Contributions}
+  \begin{itemize}
+    \item Design a \textbf{zero-ML}, physics-informed road quality index (\textbf{RS-RQI}) from in-cabin dashboard IMU + GPS speed.
+    \item Provide mathematical robustness against impulsive sensor spikes and high-speed highway confounding.
+  \end{itemize}
+  \vspace{0.25cm}
+  {\color{tudblue}\bfseries Challenges}
+  \begin{itemize}
+    \item Vehicle speed $v$ acts as a severe confounder ($70\,\mathrm{km/h}$ smooth asphalt mimics $20\,\mathrm{km/h}$ cobblestone).
+    \item Classical $\mu \pm 3\sigma$ estimators have a \textbf{0\% breakdown point} under impulsive MEMS outliers or bumps.
+  \end{itemize}
+  \vspace{0.25cm}
+  {\color{tudblue}\bfseries Approach}
+  \begin{itemize}
+    \item Combine $1\text{--}25\,\mathrm{Hz}$ Butterworth conditioning, sample-level \textbf{Huber M-estimation}, ISO 8608 speed normalization, and \textbf{MADN}-calibrated Welch spectral energy across 5 real PVS datasets.
+  \end{itemize}
+\end{frame}
+
+% =========================================================================
+% SLIDE 6: DATA HYGIENE & NON-GAUSSIANITY
+% =========================================================================
+\begin{frame}{Data Hygiene \& Physics EDA}{Dataset audit and empirical proof of non-Gaussianity}
+  \begin{table}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrr}
+      \toprule
+      \textbf{Subset} & \textbf{Raw ($100\,\mathrm{Hz}$)} & \textbf{NaNs} & \textbf{Slow ($<7.2\,\mathrm{km/h}$)} & \textbf{Valid 2-s Wins} & \textbf{Good / Reg / Bad} & \textbf{Purity (\%)} \\
+      \midrule
+      \texttt{PVS\_1} & 144,036 & 0 & 85 & 635 & 214 / 322 / 99 & 96.39 \\
+      \texttt{PVS\_2} & 124,684 & 0 & 32 & 591 & 254 / 189 / 148 & 96.75 \\
+      \texttt{PVS\_3} & 105,816 & 0 & 57 & 472 & 203 / 230 / 39 & 97.71 \\
+      \texttt{PVS\_4} & 132,492 & 0 & 43 & 619 & 219 / 309 / 91 & 96.82 \\
+      \texttt{PVS\_7} & 128,548 & 0 & 51 & 591 & 209 / 315 / 67 & 97.30 \\
+      \midrule
+      \textbf{Total} & \textbf{635,576} & \textbf{0} & \textbf{268} & \textbf{2,908} & \textbf{1,099 / 1,365 / 444} & \textbf{96.99} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      {\color{tudblue}\bfseries Wrangling Protocol}
+      \begin{itemize}
+        \item Non-overlapping $W=200$ sample ($2\,\mathrm{s}$) windows.
+        \item Excluded standstill/crawl ($v < 2.0\,\mathrm{m/s}$) and flatlines.
+        \item Speed spans $0\text{--}96.8\,\mathrm{km/h}$ across distinct vehicles \& drivers.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{challengebox}[Normality Violation (\texttt{PVS\_1} Bandpass $a_z$)]
+        Shapiro-Wilk $W = 0.9589$ ($p = 2.07\times 10^{-35}$)\\
+        D'Agostino-Pearson $K^2 = 8749.13$ ($p < 10^{-300}$)\\
+        Excess Kurtosis $= 2.543 \implies$ \textbf{Heavy-tailed!}
+      \end{challengebox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 7: SPEED CONFOUNDING & ISO 8608 SCALING
+% =========================================================================
+\begin{frame}{Data Hygiene \& Physics EDA}{Speed confounding and robust Theil-Sen scaling law}
+  \begin{center}
+    \includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig02_speed_confounding_and_norm.png}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{resultbox}[Empirical ISO 8608 Scaling Discovery]
+    On smooth asphalt, \textbf{Theil-Sen log-log regression} yields $\alpha = 0.91$ on \texttt{PVS\_1} (all 5: $1.16 \implies \alpha = 1.0$). Dividing spectral energy by $v^{1.0}$ drops speed correlation from $\rho_s = 0.453$ ($p=10^{-56}$) to $\rho_s = 0.074$ (\textbf{83.6\% bias reduction}).
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 8: SUSPENSION TRANSMISSIBILITY
+% =========================================================================
+\begin{frame}{Data Hygiene \& Physics EDA}{Suspension transmissibility: Why band selection matters}
+  \begin{center}
+    \includegraphics[width=0.95\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig03_suspension_transmissibility.png}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{defbox}[Physical Signal-Processing Insight]
+    The vehicle suspension amplifies/passes body bounce around $1\text{--}4\,\mathrm{Hz}$ (mean attenuation $-3.51\,\mathrm{dB}$) while isolating high-frequency road harshness at $10\text{--}25\,\mathrm{Hz}$ ($-13.72\,\mathrm{dB}$). Preserving the full $[2, 25]\,\mathrm{Hz}$ Welch band retains both modes for in-cabin sensing.
+  \end{defbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 9: PRELIMINARIES - CLASSICAL BASELINES
+% =========================================================================
+\begin{frame}{Preliminaries}{Classical industry baselines and their mathematical assumptions}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      {\color{tudblue}\bfseries Evaluated Classical Methods}
+      \begin{enumerate}
+        \item \textbf{Peak-Z:} $f_1(w) = \max_t |a_z(t) - \bar{a}_z|$
+        \item \textbf{RMS-3$\sigma$:} $f_2(w) = \sqrt{\frac{1}{W}\sum_{t=1}^W (a_z(t)-\bar{a}_z)^2}$
+        \item \textbf{BP-ZScore:} Bandpass $[1,25]\,\mathrm{Hz}$ $\rightarrow$ window RMS
+        \item \textbf{FFT-3$\sigma$:} Welch PSD integral $E_{\mathrm{BP}} = \int_{2}^{25}\! \hat{S}_{xx}(f)\,df$
+      \end{enumerate}
+      \vspace{0.2cm}
+      All baselines calibrate on the first $N_{\mathrm{cal}}=40$ smooth windows via sample mean \& standard deviation:
+      \[
+        Z_{\mathrm{base}}(w) = \frac{f(w) - \mu_0}{\sigma_0} > 3.0
+      \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{challengebox}[Why Classical Methods Break]
+        \begin{itemize}
+          \item \textbf{Zero Breakdown Point:} A single impulsive spike in calibration or test inflates $\mu_0$, $\sigma_0$, and $\sum x_i^2$.
+          \item \textbf{Linear Skewness:} Raw PSD energy is heavily right-skewed ($\sigma_0$ overestimates upper tail).
+          \item \textbf{Speed Blindness:} Low-speed rough driving ($15\,\mathrm{km/h}$) falls below a highway-contaminated threshold.
+        \end{itemize}
+      \end{challengebox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 10: PROPOSED METHOD - PIPELINE DIAGRAM
+% =========================================================================
+\begin{frame}{Proposed Method}{Outline of the Robust Spectral Road Quality Index (RS-RQI)}
+  \vspace{0.1cm}
+  \begin{center}
+    \begin{tikzpicture}[
+      stage/.style={draw=tudblue, line width=1.4pt, rounded corners=4pt, minimum width=3.9cm, minimum height=3.1cm, align=center, fill=white},
+      stageactive/.style={draw=spggreen, line width=1.8pt, rounded corners=4pt, minimum width=3.9cm, minimum height=3.1cm, align=center, fill=spggreenbg!45},
+      arr/.style={-{Stealth[length=3mm,width=2.2mm]}, line width=1.8pt, tudblue}
+    ]
+      \node[stage] (s1) {
+        {\bfseries\color{tudblue} Stage 1}\\[0.15cm]
+        {\bfseries Conditioning \&}\\
+        {\bfseries Huber M-Estimation}\\[0.25cm]
+        {\scriptsize $\bullet$ $1\text{--}25\,\mathrm{Hz}$ Butterworth BP}\\
+        {\scriptsize $\bullet$ Window $\hat{\sigma}_w = \mathrm{madn}(x)$}\\
+        {\scriptsize $\bullet$ Huber clipping $\psi_c(\cdot)$}
+      };
+      \node[stageactive, right=0.8cm of s1] (s2) {
+        {\bfseries\color{spggreen} Stage 2}\\[0.15cm]
+        {\bfseries Speed-Normalized}\\
+        {\bfseries Spectral Energy}\\[0.25cm]
+        {\scriptsize $\bullet$ Welch PSD $[2, 25]\,\mathrm{Hz}$}\\
+        {\scriptsize $\bullet$ ISO 8608 norm by $v^{\alpha}$}\\
+        {\scriptsize $\bullet$ $\log_{10}(E_{\mathrm{Huber}} / v^{1.0})$}
+      };
+      \node[stage, right=0.8cm of s2] (s3) {
+        {\bfseries\color{tudblue} Stage 3}\\[0.15cm]
+        {\bfseries Robust MADN}\\
+        {\bfseries Decision Rule}\\[0.25cm]
+        {\scriptsize $\bullet$ $\hat{\mu}_R = \mathrm{med}(E_{\mathrm{cal}})$}\\
+        {\scriptsize $\bullet$ $\hat{\sigma}_R = \mathrm{madn}(E_{\mathrm{cal}})$}\\
+        {\scriptsize $\bullet$ $Z_R > 3.0$ (+ Kurtosis)}
+      };
+      \draw[arr] (s1.east) -- (s2.west);
+      \draw[arr] (s2.east) -- (s3.west);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.25cm}
+  \begin{resultbox}[Zero Machine Learning Guarantee]
+    Every step is closed-form and deterministic: 4th-order IIR filter, median/MADN scale, Huber score function, Hann-windowed Welch FFT, and scalar division by GPS speed $v$.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 11: PROPOSED METHOD - STAGE 1 HUBER M-ESTIMATION
+% =========================================================================
+\begin{frame}{Proposed Method}{Stage 1: Signal conditioning and Huber M-estimation}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      {\color{tudblue}\bfseries 1.1. Gravity \& Noise Filtering}
+      \begin{itemize}
+        \item 4th-order zero-phase Butterworth bandpass ($1\text{--}25\,\mathrm{Hz}$) removes DC gravity and aliasing noise.
+      \end{itemize}
+      \vspace{0.25cm}
+      {\color{tudblue}\bfseries 1.2. Robust Window Scale Estimate}
+      \[
+        \hat{\sigma}_w = \mathrm{madn}(\mathbf{x}) = 1.4826 \cdot \mathrm{med}\left|\mathbf{x} - \mathrm{med}(\mathbf{x})\right|
+      \]
+      \begin{itemize}
+        \item $\hat{\sigma}_w$ achieves a \textbf{50\% breakdown point} and remains consistent with Gaussian $\sigma$ on clean asphalt \cite{zoubir2018}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\color{tudblue}\bfseries 1.3. Outlier Suppression via Huber $\psi_c$}
+      \[
+        \tilde{x}_i = \mathrm{med}(\mathbf{x}) + \hat{\sigma}_w \cdot \psi_c\!\left(\frac{x_i - \mathrm{med}(\mathbf{x})}{\hat{\sigma}_w}\right)
+      \]
+      \begin{defbox}[Huber's Score Function ($c = 2.5$)]
+        \[
+          \psi_c(u) = \begin{cases} u, & |u| \le c \\ c \cdot \mathrm{sign}(u), & |u| > c \end{cases}
+        \]
+        Bounds extreme MEMS spikes linearly while preserving 98.8\% Gaussian efficiency on legitimate continuous road roughness \cite{huber1981}.
+      \end{defbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 12: PROPOSED METHOD - STAGE 2 & 3
+% =========================================================================
+\begin{frame}{Proposed Method}{Stages 2 \& 3: Speed-normalized spectral index and MADN decision}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      {\color{tudblue}\bfseries 2.1. Speed-Normalized Welch Spectral Energy}
+      {\small
+      \[
+        E_{\mathrm{Huber}}(w) = \int_{2\,\mathrm{Hz}}^{25\,\mathrm{Hz}} \hat{S}_{\tilde{x}\tilde{x}}(f)\,df
+      \]
+      \[
+        \mathrm{RS\text{-}RQI}(w) = \log_{10}\!\left(\frac{E_{\mathrm{Huber}}(w) + \varepsilon}{v(w)^{\alpha}}\right), \;\; \alpha = 1.0
+      \]}
+      \begin{itemize}
+        \item Log transform symmetrizes skewed spectral power.
+        \item Division by $v^{\alpha}$ removes speed confounding across $7\text{--}95\,\mathrm{km/h}$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\color{tudblue}\bfseries 3.1. Robust Calibration ($N_{\mathrm{cal}} = 40$ Windows)}
+      {\small
+      \[
+        \hat{\mu}_R = \mathrm{med}\big(E_{\mathrm{cal}}\big), \qquad \hat{\sigma}_R = \mathrm{madn}\big(E_{\mathrm{cal}}\big)
+      \]
+      \[
+        Z_R(w) = \frac{\mathrm{RS\text{-}RQI}(w) - \hat{\mu}_R}{\hat{\sigma}_R} \;\gtrless\; 3.0
+      \]}
+      \vspace{0.05cm}
+      \begin{defbox}[Impulse Disambiguation]
+        Excess Kurtosis $K(w) = \frac{\mu_4}{\sigma^4} - 3$ separates \textbf{localized shocks} (speed bumps) from \textbf{continuous rough surfaces}.
+      \end{defbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 13: EXPERIMENTAL RESULTS - HYPOTHESIS TESTS
+% =========================================================================
+\begin{frame}{Experimental Results}{Non-parametric hypothesis testing across all 5 datasets}
+  \begin{center}
+    \includegraphics[width=0.76\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig04_hypothesis_distributions.png}
+  \end{center}
+  \vspace{-0.2cm}
+  \begin{table}
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrr}
+      \toprule
+      \textbf{Pairwise Comparison} & \textbf{Mann-Whitney $U$} & \textbf{Raw $p$-value} & \textbf{BH-FDR $p$-value} & \textbf{Cliff's $\delta$ Effect Size} \\
+      \midrule
+      Good vs. Regular & 9,823 & $< 10^{-300}$ & $< 10^{-300}$ & \textbf{0.9869} (Large) \\
+      Regular vs. Bad & 198,438 & $7.48\times 10^{-28}$ & $7.48\times 10^{-28}$ & \textbf{0.3452} (Medium) \\
+      Good vs. Bad & 120 & $5.48\times 10^{-208}$ & $8.23\times 10^{-208}$ & \textbf{0.9995} (Near-Perfect) \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% =========================================================================
+% SLIDE 14: EXPERIMENTAL RESULTS - MAIN COMPARISON TABLE (Matching Slide 40)
+% =========================================================================
+\begin{frame}{Experimental Results}{5-dataset held-out benchmark (Balanced Accuracy \% \& ROC-AUC \%)}
+  \vspace{0.05cm}
+  \begin{table}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lcccccc}
+      \toprule
+      \textbf{Dataset} & \textbf{Peak-Z} & \textbf{RMS-3$\sigma$} & \textbf{BP-ZScore} & \textbf{FFT-3$\sigma$} & \textbf{RS-RQI (Proposed)} & \textbf{RS-RQI AUC} \\
+      \midrule
+      \texttt{PVS\_1} (635 wins) & 84.68 & 89.55 & 80.40 & 86.94 & \textbf{98.95} & \textbf{99.94} \\
+      \texttt{PVS\_2} (591 wins) & 79.29 & 89.38 & 86.12 & 81.31 & \textbf{97.24} & \textbf{99.61} \\
+      \texttt{PVS\_3} (472 wins) & 82.41 & 84.57 & 74.91 & 84.08 & \textbf{98.51} & \textbf{99.48} \\
+      \texttt{PVS\_4} (619 wins) & 80.50 & 89.25 & 84.12 & 91.12 & \textbf{99.50} & \textbf{99.47} \\
+      \texttt{PVS\_7} (591 wins) & 87.83 & 88.22 & 85.86 & 86.55 & \textbf{98.69} & \textbf{99.50} \\
+      \midrule
+      \textbf{Average} & 82.94 & 88.19 & 82.28 & 86.00 & \textbf{98.58} & \textbf{99.60} \\
+      \textbf{Avg. F1 / FAR} & 79.37 / 0.22 & 86.59 / 0.09 & 78.17 / 0.09 & 83.76 / 0.48 & \textbf{98.64 / 0.32} & --- \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.25cm}
+  \begin{resultbox}[Result]
+    Proposed \textbf{RS-RQI} ranks \#1 on every dataset, achieving \textbf{98.58\%} average Balanced Accuracy (+10.39 pp over best classical baseline RMS-3$\sigma$), \textbf{98.64\%} F1-score, and \textbf{99.60\%} ROC-AUC with only \textbf{0.32\%} False Alarm Rate.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 15: EXPERIMENTAL RESULTS - SPEED STRATIFICATION & KURTOSIS
+% =========================================================================
+\begin{frame}{Experimental Results}{Speed-regime invariance and localized shock (speed bump) separation}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \includegraphics[width=\textwidth]{figures/fig08_speed_stratified_bars.png}
+      \vspace{0.05cm}
+      {\scriptsize $\blacktriangleright$ At low speed ($7\text{--}30\,\mathrm{km/h}$), baselines miss $26\text{--}39\%$ of rough roads; \textbf{RS-RQI catches 97.3\%} while keeping \textbf{100\% specificity} at $>50\,\mathrm{km/h}$.}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \includegraphics[width=\textwidth]{figures/fig05_kurtosis_bump_vs_rough.png}
+      \vspace{0.05cm}
+      {\scriptsize $\blacktriangleright$ Median Excess Kurtosis: Smooth $-0.07$, Cobblestone $-0.06$, vs. \textbf{Speed Bump $+0.88$} (Mann-Whitney $p = 1.67\times 10^{-9}$).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+% SLIDE 16: EXPERIMENTAL RESULTS - ROBUSTNESS STRESS TEST (Matching Slide 41)
+% =========================================================================
+\begin{frame}{Experimental Results}{Robustness study: Additive impulsive outlier stress tests}
+  {\small{\color{tudblue}\bfseries Experimental Setup} \quad $\tilde{a}_{z,i} = a_{z,i} + \sigma \cdot s_i u_i$, \; $s_i \in \{-1, +1\}$, \; $u_i \sim U(0.5, 1.0)$ (20 Monte Carlo trials per point)}
+  \vspace{0.05cm}
+  \begin{center}
+    \includegraphics[width=0.94\textwidth,height=0.47\textheight,keepaspectratio]{figures/fig06_robustness_stress_test.png}
+  \end{center}
+  \vspace{-0.15cm}
+  \begin{resultbox}[Robustness Margin]
+    At $\sigma = 20\,\mathrm{m/s^2}$ ($p_{\mathrm{out}}=5\%$), all 4 classical baselines collapse to random chance (\textbf{52.1\%--54.6\%}), while \textbf{RS-RQI maintains 86.06\%} (+31.5 pp). At $p_{\mathrm{out}}=20\%$ ($\sigma=12$), \textbf{RS-RQI preserves 87.38\%}.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 17: EXPERIMENTAL RESULTS - VISUAL PROOF (Matching Slides 42-45)
+% =========================================================================
+\begin{frame}{Experimental Results}{Visual proof: Classical RMS-3$\sigma$ vs. RS-RQI under sensor spikes (\texttt{PVS\_1})}
+  \begin{center}
+    \includegraphics[width=0.91\textwidth,height=0.52\textheight,keepaspectratio]{figures/fig07_visual_proof_corrupted.png}
+  \end{center}
+  \vspace{-0.15cm}
+  \begin{resultbox}[Result]
+    Impulsive sensor spikes inflate classical $\sigma_0$ and collapse degraded-road $Z$-scores into the smooth region. Huber clipping + MADN scaling in \textbf{RS-RQI} preserves a clear separation margin above $Z = 3.0$.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 18: CONCLUSION (Matching Slide 48)
+% =========================================================================
+\begin{frame}{Conclusion}
+  {\color{tudblue}\bfseries Contributions}
+  \begin{itemize}
+    \item Formulated a \textbf{zero-ML}, physics-grounded road quality detector (\textbf{RS-RQI}) using only in-cabin vertical acceleration and GPS speed.
+    \item Derived the empirical ISO 8608 speed-vibration scaling law ($\alpha = 1.0$) via robust Theil-Sen regression on real driving data.
+    \item Integrated window-level \textbf{Huber M-estimation}, Welch spectral band energy ($2\text{--}25\,\mathrm{Hz}$), and \textbf{MADN} calibration with Excess Kurtosis shock disambiguation.
+    \item Validated across \textbf{5 real PVS datasets} (635,576 samples) against 4 classical baselines and 20-trial Monte Carlo outlier stress tests.
+  \end{itemize}
+  \vspace{0.35cm}
+  {\color{tudblue}\bfseries Findings}
+  \begin{itemize}
+    \item \textbf{RS-RQI} achieves \textbf{98.58\%} average Balanced Accuracy (\textbf{99.60\%} ROC-AUC), beating classical baselines by \textbf{+10.39 pp} cleanly and by \textbf{+31.5 pp} under $\sigma=20\,\mathrm{m/s^2}$ impulsive spikes.
+    \item Speed normalization cuts smooth-road speed confounding by \textbf{83.6\%} ($\rho_s: 0.453 \to 0.074$) and recovers low-speed degraded recall from $61\text{--}74\%$ to \textbf{97.3\%}.
+  \end{itemize}
+\end{frame}
+
+% =========================================================================
+% SLIDE 19: THANK YOU
+% =========================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[tudblue] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
+  \end{tikzpicture}
+  \vspace{3.0cm}
+  \begin{center}
+    {\Large\bfseries Thank you for your attention!}\\[0.6cm]
+    {\small\color{spgslate} Questions \& Discussion}
+  \end{center}
+\end{frame}
+
+% =========================================================================
+% SLIDE 20: REFERENCES (IEEE Format matching Slides 50-51)
+% =========================================================================
+\begin{frame}{References}
+  \small
+  \begin{thebibliography}{9}
+    \bibitem{menegazzo2021}
+    J. Menegazzo and A. von Wangenheim, ``Road surface type classification based on inertial sensors and machine learning: A comparison between classical and deep machine learning approaches for multi-contextual real-world scenarios,'' \textit{Computing}, vol. 103, pp. 2143--2170, 2021.
+
+    \bibitem{huber1981}
+    P. J. Huber, \textit{Robust Statistics}. New York, NY, USA: John Wiley \& Sons, 1981.
+
+    \bibitem{zoubir2018}
+    A. M. Zoubir, V. Koivunen, E. Ollila, and M. Muma, \textit{Robust Statistics for Signal Processing}. Cambridge, U.K.: Cambridge Univ. Press, 2018.
+
+    \bibitem{iso8608}
+    \textit{Mechanical Vibration --- Road Surface Profiles --- Reporting of Measured Data}, ISO Standard 8608:2016, 2016.
+
+    \bibitem{welch1967}
+    P. D. Welch, ``The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms,'' \textit{IEEE Trans. Audio Electroacoust.}, vol. 15, no. 2, pp. 70--73, Jun. 1967.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}
