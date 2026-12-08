@@ -440,9 +440,11 @@
 % =========================================================================
 \begin{frame}{Experimental Results}{Non-parametric hypothesis testing across all 5 datasets}
   \begin{center}
-    \includegraphics[width=0.76\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig04_hypothesis_distributions.png}
+    \includegraphics[width=0.76\textwidth,height=0.47\textheight,keepaspectratio]{figures/fig04_hypothesis_distributions.png}
   \end{center}
-  \vspace{-0.2cm}
+  \vspace{-0.22cm}
+  {\scriptsize\centering \textbf{Omnibus Test:} Kruskal-Wallis $H = 2057.9$ ($p < 10^{-300}$)\par}
+  \vspace{-0.05cm}
   \begin{table}
     \centering
     \scriptsize
@@ -487,6 +489,35 @@
   \vspace{0.25cm}
   \begin{resultbox}[Result]
     Proposed \textbf{RS-RQI} ranks \#1 on every dataset, achieving \textbf{98.58\%} average Balanced Accuracy (+10.39 pp over best classical baseline RMS-3$\sigma$), \textbf{98.64\%} F1-score, and \textbf{99.60\%} ROC-AUC with only \textbf{0.32\%} False Alarm Rate.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 15: EXPERIMENTAL RESULTS - BLIND OUT-OF-SAMPLE VALIDATION
+% =========================================================================
+\begin{frame}{Experimental Results}{Blind out-of-sample validation on unseen \texttt{PVS 5, 6, 8, 9} (Zero tuning)}
+  \vspace{0.05cm}
+  \begin{table}
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lcccccc}
+      \toprule
+      \textbf{Unseen Dataset} & \textbf{Peak-Z} & \textbf{RMS-3$\sigma$} & \textbf{BP-ZScore} & \textbf{FFT-3$\sigma$} & \textbf{RS-RQI (Frozen)} & \textbf{RS-RQI AUC} \\
+      \midrule
+      \texttt{PVS\_5} (592 wins) & 71.89 & 88.60 & 85.99 & 85.25 & \textbf{97.59} & \textbf{99.68} \\
+      \texttt{PVS\_6} (453 wins) & 74.00 & 87.10 & 84.75 & 88.52 & \textbf{97.40} & \textbf{99.67} \\
+      \texttt{PVS\_8} (581 wins) & 77.02 & 89.68 & 84.76 & 85.13 & \textbf{97.54} & \textbf{99.35} \\
+      \texttt{PVS\_9} (427 wins) & 89.79 & 91.33 & 90.57 & 89.68 & \textbf{99.03} & \textbf{99.76} \\
+      \midrule
+      \textbf{Blind Average} & 78.17 & 89.18 & 86.52 & 87.14 & \textbf{97.89} & \textbf{99.62} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.25cm}
+  \begin{resultbox}[Zero-Overfit Generalization Proof]
+    Evaluated on \textbf{445,329 completely unseen samples} (2,053 new 2-s windows) with frozen parameters ($\alpha = 1.0$, $c = 2.5$, $Z = 3.0$), \textbf{RS-RQI} maintains \textbf{97.89\%} Balanced Accuracy (+8.71 pp over RMS-3$\sigma$) and \textbf{99.62\%} ROC-AUC.
   \end{resultbox}
 \end{frame}
 

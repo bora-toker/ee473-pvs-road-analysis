@@ -15,16 +15,21 @@ EE473-PVS-Yol-Analizi/
 │   ├── 01_download_data.py               # Selective CSV downloader (skips ~44 GB MP4 videos)
 │   ├── 02_eda_and_physics.py             # Data hygiene, normality tests, ISO 8608 scaling, Welch PSD, KW/MW tests
 │   ├── 03_benchmark_and_robustness.py    # Zero-ML 5-dataset benchmark + 20-trial Monte Carlo outlier stress tests
-│   └── 04_generate_figures.py            # Generates 8 publication-grade 300 DPI figures
+│   ├── 04_generate_figures.py            # Generates 8 publication-grade 300 DPI figures
+│   └── 05_verify_audit.py                # Blind generalization test (PVS 5,6,8,9) & TeX-to-JSON consistency audit
+├── tests/
+│   └── test_rs_rqi.py                    # Mathematical invariants, zero-leakage, & zero-ML AST unit tests
 ├── results/
 │   ├── data_hygiene_audit.csv / .json
 │   ├── eda_physics_summary.json
 │   ├── benchmark_results.json
-│   └── table_main_comparison.csv
+│   ├── table_main_comparison.csv
+│   ├── table_blind_unseen_pvs5689.csv
+│   └── verification_audit.json
 └── presentation/
     ├── figures/                          # 8 PNG plots included in Beamer deck
     ├── EE473_PVS_Presentation.tex        # TU Darmstadt SPG style Beamer source
-    └── EE473_PVS_Presentation.pdf        # Compiled 20-slide presentation PDF
+    └── EE473_PVS_Presentation.pdf        # Compiled 21-slide presentation PDF
 ```
 
 ---
@@ -36,6 +41,8 @@ python src/01_download_data.py
 python src/02_eda_and_physics.py
 python src/03_benchmark_and_robustness.py
 python src/04_generate_figures.py
+python -m unittest discover -s tests -v
+python src/05_verify_audit.py
 
 cd presentation
 pdflatex -interaction=nonstopmode EE473_PVS_Presentation.tex
@@ -63,6 +70,7 @@ pdflatex -interaction=nonstopmode EE473_PVS_Presentation.tex
 * **Speed Stratification:** Low-speed (`7–30 km/h`) degraded-road recall improves from `61.2%–73.7%` (classical baselines) to **`97.3%`**, while high-speed (`>50 km/h`) smooth specificity remains **`100.0%`**.
 * **Localized Impulses:** Excess Kurtosis separates localized speed bumps (median `+0.882`) from continuous cobblestone (`-0.058`, Mann-Whitney $p = 1.67\times 10^{-9}$).
 * **Outlier Stress Tests (20 Monte Carlo trials):** Under $\sigma = 20\,\mathrm{m/s^2}$ impulsive spikes ($p_{\mathrm{out}} = 5\%$), all 4 baselines collapse to `52.1%–54.6%`, while **RS-RQI preserves `86.06%`** (+31.5 pp).
+* **Blind Out-of-Sample Validation (`PVS 5, 6, 8, 9`):** On `445,329` completely unseen samples (`2,053` windows) with frozen parameters ($\alpha=1.0, c=2.5, Z=3.0$), **RS-RQI** achieves **`97.89%`** average Balanced Accuracy (`99.62%` ROC-AUC) vs. `89.18%` (`RMS-3σ`), `87.14%` (`FFT-3σ`), `86.52%` (`BP-ZScore`), and `78.17%` (`Peak-Z`).
 
 ---
 
