@@ -71,6 +71,7 @@ pdflatex -interaction=nonstopmode EE473_PVS_Presentation.tex
 * **Localized Impulses:** Excess Kurtosis separates localized speed bumps (median `+0.882`) from continuous cobblestone (`-0.058`, Mann-Whitney $p = 1.67\times 10^{-9}$).
 * **Outlier Stress Tests (20 Monte Carlo trials):** Under $\sigma = 20\,\mathrm{m/s^2}$ impulsive spikes ($p_{\mathrm{out}} = 5\%$), all 4 baselines collapse to `52.1%–54.6%`, while **RS-RQI preserves `86.06%`** (+31.5 pp).
 * **Blind Out-of-Sample Validation (`PVS 5, 6, 8, 9`):** On `445,329` completely unseen samples (`2,053` windows) with frozen parameters ($\alpha=1.0, c=2.5, Z=3.0$), **RS-RQI** achieves **`97.89%`** average Balanced Accuracy (`99.62%` ROC-AUC) vs. `89.18%` (`RMS-3σ`), `87.14%` (`FFT-3σ`), `86.52%` (`BP-ZScore`), and `78.17%` (`Peak-Z`).
+* **Real-Time MCU Feasibility:** Measured Python runtime on `PVS_1` is **`0.0394 ms`** per 2-s window (`50,729x` faster than real-time). Theoretical embedded footprint is **~23,550 FLOPs** and **`< 4 KB` RAM** per 2-s window (`~1.1 ms` / `0.06%` CPU load on a `170 MHz` Cortex-M4F MCU such as `STM32G474`).
 
 ---
 

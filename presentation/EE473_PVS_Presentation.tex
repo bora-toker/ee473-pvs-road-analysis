@@ -583,6 +583,7 @@
   \begin{itemize}
     \item \textbf{RS-RQI} achieves \textbf{98.58\%} average Balanced Accuracy (\textbf{99.60\%} ROC-AUC), beating classical baselines by \textbf{+10.39 pp} cleanly and by \textbf{+31.5 pp} under $\sigma=20\,\mathrm{m/s^2}$ impulsive spikes.
     \item Speed normalization cuts smooth-road speed confounding by \textbf{83.6\%} ($\rho_s: 0.453 \to 0.074$) and recovers low-speed degraded recall from $61\text{--}74\%$ to \textbf{97.3\%}.
+    \item \textbf{Embedded Feasibility:} Requires only $\sim$23.6k FLOPs and $<4\,\mathrm{KB}$ RAM per 2-s window ($0.039\,\mathrm{ms}$ in Python; $\sim 1.1\,\mathrm{ms}$ / $0.06\%$ CPU on a $170\,\mathrm{MHz}$ Cortex-M4F MCU).
   \end{itemize}
 \end{frame}
 
