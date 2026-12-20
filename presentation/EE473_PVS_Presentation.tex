@@ -267,8 +267,8 @@
   \begin{table}
     \centering
     \scriptsize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{lrrrrrr}
+    \setlength{\tabcolsep}{0pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
       \toprule
       \textbf{Subset} & \textbf{Raw ($100\,\mathrm{Hz}$)} & \textbf{NaNs} & \textbf{Slow ($<7.2\,\mathrm{km/h}$)} & \textbf{Valid 2-s Wins} & \textbf{Good / Reg / Bad} & \textbf{Purity (\%)} \\
       \midrule
@@ -280,11 +280,11 @@
       \midrule
       \textbf{Total} & \textbf{635,576} & \textbf{0} & \textbf{268} & \textbf{2,908} & \textbf{1,099 / 1,365 / 444} & \textbf{96.99} \\
       \bottomrule
-    \end{tabular}
+    \end{tabular*}
   \end{table}
 
-  \vspace{0.1cm}
-  \begin{columns}[T]
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       {\color{tudblue}\bfseries Wrangling Protocol}
       \begin{itemize}
@@ -293,6 +293,7 @@
         \item Speed spans $0\text{--}96.8\,\mathrm{km/h}$ across distinct vehicles \& drivers.
       \end{itemize}
     \end{column}
+    \hfill
     \begin{column}{0.48\textwidth}
       \begin{challengebox}[Normality Violation (\texttt{PVS\_1} Bandpass $a_z$)]
         Shapiro-Wilk $W = 0.9589$ ($p = 2.07\times 10^{-35}$)\\
@@ -333,9 +334,10 @@
 % SLIDE 9: PRELIMINARIES - CLASSICAL BASELINES
 % =========================================================================
 \begin{frame}{Preliminaries}{Classical industry baselines and their mathematical assumptions}
-  \begin{columns}[T]
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
-      {\color{tudblue}\bfseries Evaluated Classical Methods}
+      \vspace{0pt}
+      {\color{tudblue}\bfseries Evaluated Classical Methods\par}
       \begin{enumerate}
         \setlength\itemsep{0.25em}
         \small
@@ -351,13 +353,15 @@
         Z_{\mathrm{base}}(w) = \frac{f(w) - \mu_0}{\sigma_0} > 3.0
       \]}
     \end{column}
+    \hfill
     \begin{column}{0.48\textwidth}
+      \vspace{0pt}
       \begin{tcolorbox}[
         enhanced, sharp corners,
         colback=spgamberbg, colframe=spgamber,
         leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
-        boxsep=3pt, left=8pt, right=7pt, top=10pt, bottom=10pt,
-        before skip=2pt, after skip=2pt,
+        boxsep=3pt, left=8pt, right=7pt, top=8pt, bottom=10pt,
+        before skip=0pt, after skip=0pt,
         fontupper=\footnotesize\color{charcoal}
       ]
         {\bfseries\color{spgamber}\MakeUppercase{Why Classical Methods Break}:}\\[0.35em]
@@ -421,32 +425,48 @@
 % SLIDE 11: PROPOSED METHOD - STAGE 1 HUBER M-ESTIMATION
 % =========================================================================
 \begin{frame}{Proposed Method}{Stage 1: Signal conditioning and Huber M-estimation}
-  \begin{columns}[T]
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      {\color{tudblue}\bfseries 1.1. Gravity \& Noise Filtering}
-      \begin{itemize}
-        \item 4th-order zero-phase Butterworth bandpass ($1\text{--}25\,\mathrm{Hz}$) removes DC gravity and aliasing noise.
-      \end{itemize}
-      \vspace{0.25cm}
-      {\color{tudblue}\bfseries 1.2. Robust Window Scale Estimate}
-      \[
-        \hat{\sigma}_w = \mathrm{madn}(\mathbf{x}) = 1.4826 \cdot \mathrm{med}\left|\mathbf{x} - \mathrm{med}(\mathbf{x})\right|
-      \]
-      \begin{itemize}
-        \item $\hat{\sigma}_w$ achieves a \textbf{50\% breakdown point} and remains consistent with Gaussian $\sigma$ on clean asphalt \cite{zoubir2018}.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      {\color{tudblue}\bfseries 1.3. Outlier Suppression via Huber $\psi_c$}
-      \[
-        \tilde{x}_i = \mathrm{med}(\mathbf{x}) + \hat{\sigma}_w \cdot \psi_c\!\left(\frac{x_i - \mathrm{med}(\mathbf{x})}{\hat{\sigma}_w}\right)
-      \]
-      \begin{defbox}[Huber's Score Function ($c = 2.5$)]
+      \begin{minipage}[t][5.20cm][s]{\textwidth}
+        {\color{tudblue}\bfseries 1.1. Gravity \& Noise Filtering\par}
+        \vspace{0.1cm}
+        \begin{itemize}
+          \item 4th-order zero-phase Butterworth bandpass ($1\text{--}25\,\mathrm{Hz}$) removes DC gravity and aliasing noise.
+        \end{itemize}
+        \vfill
+        {\color{tudblue}\bfseries 1.2. Robust Window Scale Estimate\par}
         \[
-          \psi_c(u) = \begin{cases} u, & |u| \le c \\ c \cdot \mathrm{sign}(u), & |u| > c \end{cases}
+          \hat{\sigma}_w = \mathrm{madn}(\mathbf{x}) = 1.4826 \cdot \mathrm{med}\left|\mathbf{x} - \mathrm{med}(\mathbf{x})\right|
         \]
-        Bounds extreme MEMS spikes linearly while preserving 98.8\% Gaussian efficiency on legitimate continuous road roughness \cite{huber1981}.
-      \end{defbox}
+        \begin{itemize}
+          \item $\hat{\sigma}_w$ achieves a \textbf{50\% breakdown point} and remains consistent with Gaussian $\sigma$ on clean asphalt \cite{zoubir2018}.
+        \end{itemize}
+      \end{minipage}
+    \end{column}
+    \hfill
+    \begin{column}{0.48\textwidth}
+      \begin{minipage}[t][5.20cm][s]{\textwidth}
+        {\color{tudblue}\bfseries 1.3. Outlier Suppression via Huber $\psi_c$\par}
+        \vspace{0.15cm}
+        \[
+          \tilde{x}_i = \mathrm{med}(\mathbf{x}) + \hat{\sigma}_w \cdot \psi_c\!\left(\frac{x_i - \mathrm{med}(\mathbf{x})}{\hat{\sigma}_w}\right)
+        \]
+        \vfill
+        \begin{tcolorbox}[
+          enhanced, sharp corners,
+          colback=tudlight, colframe=tudblue,
+          leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+          boxsep=2pt, left=7pt, right=6pt, top=6pt, bottom=6pt,
+          before skip=0pt, after skip=0pt,
+          fontupper=\scriptsize\color{charcoal}
+        ]
+          {\bfseries\color{tudblue}\MakeUppercase{Huber's Score Function ($c = 2.5$)}:}\hspace{0.4em}
+          \[
+            \psi_c(u) = \begin{cases} u, & |u| \le c \\ c \cdot \mathrm{sign}(u), & |u| > c \end{cases}
+          \]
+          Bounds extreme MEMS spikes linearly while preserving 98.8\% Gaussian efficiency on legitimate continuous road roughness \cite{huber1981}.
+        \end{tcolorbox}
+      \end{minipage}
     \end{column}
   \end{columns}
 \end{frame}
@@ -582,21 +602,29 @@
 \end{frame}
 
 % =========================================================================
-% SLIDE 15: EXPERIMENTAL RESULTS - SPEED STRATIFICATION & KURTOSIS
+% SLIDE 16: EXPERIMENTAL RESULTS - SPEED STRATIFICATION
 % =========================================================================
-\begin{frame}{Experimental Results}{Speed-regime invariance and localized shock (speed bump) separation}
-  \begin{columns}[T]
-    \begin{column}{0.50\textwidth}
-      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{figures/fig08_speed_stratified_bars.png}
-      \vspace{0.08cm}
-      {\scriptsize $\blacktriangleright$ At low speed ($7\text{--}30\,\mathrm{km/h}$), baselines miss $26\text{--}39\%$ of rough roads; \textbf{RS-RQI catches 97.3\%} while keeping \textbf{100\% specificity} at $>50\,\mathrm{km/h}$.}
-    \end{column}
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{figures/fig05_kurtosis_bump_vs_rough.png}
-      \vspace{0.08cm}
-      {\scriptsize $\blacktriangleright$ Median Excess Kurtosis: Smooth $-0.07$, Cobblestone $-0.06$, vs. \textbf{Speed Bump $+0.88$} (Mann-Whitney $p = 1.67\times 10^{-9}$).}
-    \end{column}
-  \end{columns}
+\begin{frame}{Experimental Results}{Speed-regime invariance across all 5 datasets}
+  \begin{center}
+    \includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{figures/fig08_speed_stratified_bars.png}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{resultbox}[Speed-Regime Finding]
+    At low speed ($7\text{--}30\,\mathrm{km/h}$), baselines miss $26\text{--}39\%$ of rough roads; \textbf{RS-RQI catches 97.3\%} while keeping \textbf{100\% specificity} at $>50\,\mathrm{km/h}$.
+  \end{resultbox}
+\end{frame}
+
+% =========================================================================
+% SLIDE 17: EXPERIMENTAL RESULTS - KURTOSIS BUMP VS ROUGH
+% =========================================================================
+\begin{frame}{Experimental Results}{Localized shock (speed bump) vs. continuous roughness separation}
+  \begin{center}
+    \includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{figures/fig05_kurtosis_bump_vs_rough.png}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{defbox}[Impulse Disambiguation Finding]
+    Median Excess Kurtosis: Smooth $-0.07$, Cobblestone $-0.06$, vs. \textbf{Speed Bump $+0.88$} (Mann-Whitney $p = 1.67\times 10^{-9}$).
+  \end{defbox}
 \end{frame}
 
 % =========================================================================
