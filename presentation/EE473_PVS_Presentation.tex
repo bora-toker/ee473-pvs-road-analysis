@@ -11,98 +11,126 @@
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \usepackage{xcolor}
 \usepackage{array}
+\usepackage[most]{tcolorbox}
 
 % -------------------------------------------------------------------------
-% TU Darmstadt SPG Visual Identity
+% Modern IZTECH Engineering Minimalist Visual Identity
+% (Graphite Charcoal + IZTECH Crimson + Teal Slate)
 % -------------------------------------------------------------------------
-\definecolor{tudblue}{HTML}{005AA9}
-\definecolor{tudlight}{HTML}{EAF2F8}
-\definecolor{spggreen}{HTML}{45A87D}
-\definecolor{spggreenbg}{HTML}{EAF6F0}
-\definecolor{spgamber}{HTML}{D99B26}
-\definecolor{spgamberbg}{HTML}{FDF5E6}
-\definecolor{spgslate}{HTML}{4A5568}
-\definecolor{spgline}{HTML}{CBD5E0}
+\definecolor{tudblue}{HTML}{8B1E3F}       % Remapped to IZTECH Deep Crimson (primary accent)
+\definecolor{tudlight}{HTML}{F7F0F2}      % Soft crimson tint
+\definecolor{spggreen}{HTML}{1F6F78}      % Remapped to Teal Slate (secondary / active accent)
+\definecolor{spggreenbg}{HTML}{ECF5F6}    % Soft teal tint
+\definecolor{spgamber}{HTML}{B85D19}      % Remapped to Burnt Ochre (challenge accent)
+\definecolor{spgamberbg}{HTML}{FBF2EB}    % Soft ochre tint
+\definecolor{spgslate}{HTML}{4A5568}      % Neutral slate gray
+\definecolor{spgline}{HTML}{D1D5DB}       % Subtle divider gray
+\definecolor{charcoal}{HTML}{1E242B}      % Dark graphite structural color
+\definecolor{offwhite}{HTML}{FAFAFA}      % Crisp off-white slide canvas
 
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{blocks}[default]
-\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+\setbeamersize{text margin left=0.9cm, text margin right=0.8cm}
 
-\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{normal text}{fg=charcoal,bg=offwhite}
 \setbeamercolor{structure}{fg=tudblue}
-\setbeamercolor{frametitle}{fg=black,bg=white}
-\setbeamercolor{framesubtitle}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=charcoal,bg=offwhite}
+\setbeamercolor{framesubtitle}{fg=spgslate,bg=offwhite}
 \setbeamercolor{itemize item}{fg=tudblue}
-\setbeamercolor{itemize subitem}{fg=tudblue}
-\setbeamertemplate{itemize item}{$\blacktriangleright$}
-\setbeamertemplate{itemize subitem}{--}
+\setbeamercolor{itemize subitem}{fg=spgslate}
+\setbeamertemplate{itemize item}{\rule[0.25ex]{0.7ex}{0.7ex}}
+\setbeamertemplate{itemize subitem}{\textendash}
 
-% Top TU Darmstadt blue bar + clean frametitle + horizontal rule
+% Sleek vertical left accent stripe (no top blue banner)
 \setbeamertemplate{headline}{%
   \begin{tikzpicture}[remember picture,overlay]
-    \fill[tudblue] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
+    \fill[tudblue] (current page.north west) rectangle ([xshift=0.18cm]current page.south west);
+    \fill[charcoal] ([xshift=0.18cm]current page.north west) rectangle ([xshift=0.22cm]current page.south west);
   \end{tikzpicture}%
-  \vspace{0.25cm}
+  \vspace{0.22cm}
 }
 
 \setbeamertemplate{frametitle}{%
-  \vspace{0.15cm}
-  \begin{minipage}[t]{0.82\textwidth}
-    {\Large\bfseries\insertframetitle\par}
-    \ifx\insertframesubtitle\@empty\else
-      {\normalsize\bfseries\insertframesubtitle\par}
+  \vspace{0.12cm}
+  \begin{minipage}[b]{0.82\textwidth}
+    {\tiny\bfseries\color{tudblue}\MakeUppercase{\insertframetitle}\par}
+    \vspace{0.02cm}
+    \ifx\insertframesubtitle\@empty
+      {\Large\bfseries\color{charcoal}\insertframetitle\par}
+    \else
+      {\large\bfseries\color{charcoal}\insertframesubtitle\par}
     \fi
   \end{minipage}%
   \hfill
-  \begin{minipage}[t]{0.16\textwidth}
+  \begin{minipage}[b]{0.16\textwidth}
     \raggedleft
-    \vspace{-0.1cm}
-    {\scriptsize\bfseries\color{tudblue} IZTECH $\cdot$ EE 473}
+    {\scriptsize\bfseries\color{charcoal} IZTECH}\,{\scriptsize\color{spgslate}$|$ EE 473}
   \end{minipage}
-  \vspace{0.08cm}
-  \hrule height 0.5pt
-  \vspace{0.05cm}
+  \vspace{0.07cm}
+  {\color{spgline}\hrule height 0.6pt}
+  \vspace{0.04cm}
 }
 
-% Footer matching TU Darmstadt SPG slide bar
+% Minimalist footer with dynamic crimson progress bar
+\newlength{\progbarwidth}
 \setbeamertemplate{footline}{%
+  \pgfmathsetlength{\progbarwidth}{\paperwidth * \insertframenumber / \inserttotalframenumber}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[spgline] (current page.south west) rectangle ([yshift=0.07cm]current page.south east);
+    \fill[tudblue] (current page.south west) rectangle ([xshift=\progbarwidth,yshift=0.07cm]current page.south west);
+  \end{tikzpicture}%
   \leavevmode%
   \hbox{%
-    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=0.8cm,rightskip=0.8cm]{footline}%
-      \hrule height 0.4pt \vspace{0.1cm}
-      {\scriptsize\color{black!75} December 2026 $|$ EE 473 Data Science for Engineering Applications $|$ IZTECH $|$ Project Team $|$ \insertframenumber/\inserttotalframenumber}%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.3ex,dp=1.2ex,leftskip=0.9cm,rightskip=0.8cm]{footline}%
+      {\scriptsize\color{spgslate} EE 473 Data Science $\cdot$ IZTECH $\cdot$ December 2026}%
       \hfill%
-      {\small\bfseries\color{tudblue} EE 473}%
+      {\scriptsize\bfseries\color{charcoal}\insertframenumber}\,{\scriptsize\color{spgslate}/ \inserttotalframenumber}%
     \end{beamercolorbox}%
   }%
+  \vspace{0.06cm}
 }
 
-% Callout boxes using native scoped Beamer blocks (handles math & itemize cleanly)
+% Modern left-border accent callout cards (replaces header-bar boxes)
 \newenvironment{resultbox}[1][Result]{%
-  \begingroup
-  \setbeamercolor{block title}{fg=white,bg=spggreen}%
-  \setbeamercolor{block body}{fg=black,bg=spggreenbg}%
-  \begin{block}{\scriptsize\bfseries #1}\scriptsize
+  \begin{tcolorbox}[
+    enhanced, sharp corners,
+    colback=spggreenbg, colframe=spggreen,
+    leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    boxsep=2pt, left=7pt, right=6pt, top=3.5pt, bottom=3.5pt,
+    before skip=4pt, after skip=2pt,
+    fontupper=\scriptsize\color{charcoal}
+  ]
+  {\bfseries\color{spggreen}\MakeUppercase{#1}:}\hspace{0.4em}
 }{%
-  \end{block}\endgroup
+  \end{tcolorbox}
 }
 
 \newenvironment{challengebox}[1][Challenge]{%
-  \begingroup
-  \setbeamercolor{block title}{fg=white,bg=spgamber}%
-  \setbeamercolor{block body}{fg=black,bg=spgamberbg}%
-  \begin{block}{\scriptsize\bfseries #1}\scriptsize
+  \begin{tcolorbox}[
+    enhanced, sharp corners,
+    colback=spgamberbg, colframe=spgamber,
+    leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    boxsep=2pt, left=7pt, right=6pt, top=3.5pt, bottom=3.5pt,
+    before skip=4pt, after skip=2pt,
+    fontupper=\scriptsize\color{charcoal}
+  ]
+  {\bfseries\color{spgamber}\MakeUppercase{#1}:}\hspace{0.4em}
 }{%
-  \end{block}\endgroup
+  \end{tcolorbox}
 }
 
 \newenvironment{defbox}[1][Definition]{%
-  \begingroup
-  \setbeamercolor{block title}{fg=white,bg=tudblue}%
-  \setbeamercolor{block body}{fg=black,bg=tudlight}%
-  \begin{block}{\scriptsize\bfseries #1}\scriptsize
+  \begin{tcolorbox}[
+    enhanced, sharp corners,
+    colback=tudlight, colframe=tudblue,
+    leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+    boxsep=2pt, left=7pt, right=6pt, top=3.5pt, bottom=3.5pt,
+    before skip=4pt, after skip=2pt,
+    fontupper=\scriptsize\color{charcoal}
+  ]
+  {\bfseries\color{tudblue}\MakeUppercase{#1}:}\hspace{0.4em}
 }{%
-  \end{block}\endgroup
+  \end{tcolorbox}
 }
 
 \title{Robust Road Quality \& Anomaly Detection from Passive In-Cabin Vehicular Sensors}
@@ -114,30 +142,44 @@
 \begin{document}
 
 % =========================================================================
-% SLIDE 1: TITLE SLIDE
+% SLIDE 1: TITLE SLIDE (Modern Editorial Dark/Light Split)
 % =========================================================================
 \begin{frame}[plain]
   \begin{tikzpicture}[remember picture,overlay]
-    \fill[tudblue] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
-    \fill[tudblue] ([xshift=0.8cm,yshift=-0.70cm]current page.north west) rectangle ([xshift=-0.8cm,yshift=-2.80cm]current page.north east);
-    \node[anchor=west,text=white,text width=13.8cm,align=left] at ([xshift=1.1cm,yshift=-1.75cm]current page.north west) {
-      {\Large\bfseries Robust Road Quality \& Anomaly Detection from \\ Passive In-Cabin Vehicular Sensors:\\[0.14cm] A Pure Data Science \& M-Estimation Approach}
+    % Left dark graphite panel
+    \fill[charcoal] (current page.north west) rectangle ([xshift=10.6cm]current page.south west);
+    % Vertical crimson accent bar at split edge
+    \fill[tudblue] ([xshift=10.6cm]current page.north west) rectangle ([xshift=10.82cm]current page.south west);
+    % Right subtle warm off-white panel
+    \fill[offwhite] ([xshift=10.82cm]current page.north west) rectangle (current page.south east);
+
+    % Left panel title content
+    \node[anchor=north west, text=tudblue!30!white, font=\scriptsize\bfseries] at ([xshift=0.95cm,yshift=-1.45cm]current page.north west) {
+      EE 473 $\cdot$ DATA SCIENCE FOR ENGINEERING APPLICATIONS
+    };
+    \node[anchor=north west, text=white, text width=9.0cm, align=flush left] at ([xshift=0.95cm,yshift=-2.15cm]current page.north west) {
+      {\Large\bfseries Robust Road Quality \& Anomaly Detection from Passive In-Cabin Vehicular Sensors\par}\vspace{0.35cm}
+      {\normalsize\color{white!80} A Pure Data Science \& M-Estimation Approach\par}
+    };
+    \fill[tudblue] ([xshift=0.95cm,yshift=-5.8cm]current page.north west) rectangle ([xshift=3.4cm,yshift=-5.90cm]current page.north west);
+    \node[anchor=north west, text=white!90, font=\small] at ([xshift=0.95cm,yshift=-6.2cm]current page.north west) {
+      \textit{Team Member 1, Team Member 2, Team Member 3}
+    };
+    \node[anchor=south west, text=white!65, font=\scriptsize] at ([xshift=0.95cm,yshift=0.65cm]current page.south west) {
+      December 2026
+    };
+
+    % Right panel metadata
+    \node[anchor=north west, text=charcoal, text width=4.4cm, align=flush left] at ([xshift=11.25cm,yshift=-2.3cm]current page.north west) {
+      {\scriptsize\bfseries\color{tudblue} INSTITUTION}\\[0.1cm]
+      {\small\bfseries Izmir Institute of Technology (IZTECH)}\\[0.08cm]
+      {\scriptsize\color{spgslate} Dept. of Electrical \& Electronics Engineering\\35430 Urla, Izmir, Turkey}\\[0.55cm]
+      {\scriptsize\bfseries\color{tudblue} CONTACT}\\[0.1cm]
+      {\scriptsize\texttt{team@std.iyte.edu.tr}}\\[0.55cm]
+      {\scriptsize\bfseries\color{tudblue} METHODOLOGY}\\[0.1cm]
+      {\scriptsize\color{spgslate} Zero-ML $\cdot$ Huber M-Est.\\ISO 8608 $\cdot$ Welch PSD\\MADN Calibration}
     };
   \end{tikzpicture}
-
-  \vspace{2.9cm}
-  \begin{center}
-    {\large\itshape Team Member 1, Team Member 2, Team Member 3}\\[0.45cm]
-    \begin{tikzpicture}
-      \draw[tudblue, line width=1.4pt] (0,0) sin (0.35,0.22) cos (0.7,0) sin (1.05,-0.22) cos (1.4,0);
-      \fill[tudblue] (1.6,-0.55) rectangle (3.5,0.55);
-      \node[text=white,align=center,font=\scriptsize\bfseries] at (2.55,0) {EE 473\\DATA SCIENCE\\PROJECT};
-    \end{tikzpicture}\\[0.35cm]
-    {\normalsize Department of Electrical and Electronics Engineering\\
-    Izmir Institute of Technology (IZTECH)\\
-    35430 Urla, Izmir, Turkey\\
-    \texttt{team@std.iyte.edu.tr}}
-  \end{center}
 \end{frame}
 
 % =========================================================================
@@ -327,30 +369,30 @@
   \vspace{0.1cm}
   \begin{center}
     \begin{tikzpicture}[
-      stage/.style={draw=tudblue, line width=1.4pt, rounded corners=4pt, minimum width=3.9cm, minimum height=3.1cm, align=center, fill=white},
-      stageactive/.style={draw=spggreen, line width=1.8pt, rounded corners=4pt, minimum width=3.9cm, minimum height=3.1cm, align=center, fill=spggreenbg!45},
-      arr/.style={-{Stealth[length=3mm,width=2.2mm]}, line width=1.8pt, tudblue}
+      stage/.style={draw=charcoal!45, line width=1.1pt, sharp corners, minimum width=3.85cm, minimum height=3.1cm, align=center, fill=white},
+      stageactive/.style={draw=spggreen, line width=1.6pt, sharp corners, minimum width=3.85cm, minimum height=3.1cm, align=center, fill=spggreenbg},
+      arr/.style={-{Stealth[length=2.8mm,width=2.0mm]}, line width=1.4pt, tudblue}
     ]
       \node[stage] (s1) {
-        {\bfseries\color{tudblue} Stage 1}\\[0.15cm]
-        {\bfseries Conditioning \&}\\
-        {\bfseries Huber M-Estimation}\\[0.25cm]
+        {\scriptsize\bfseries\color{tudblue} STAGE 01}\\[0.15cm]
+        {\bfseries\color{charcoal} Conditioning \&}\\
+        {\bfseries\color{charcoal} Huber M-Estimation}\\[0.25cm]
         {\scriptsize $\bullet$ $1\text{--}25\,\mathrm{Hz}$ Butterworth BP}\\
         {\scriptsize $\bullet$ Window $\hat{\sigma}_w = \mathrm{madn}(x)$}\\
         {\scriptsize $\bullet$ Huber clipping $\psi_c(\cdot)$}
       };
       \node[stageactive, right=0.8cm of s1] (s2) {
-        {\bfseries\color{spggreen} Stage 2}\\[0.15cm]
-        {\bfseries Speed-Normalized}\\
-        {\bfseries Spectral Energy}\\[0.25cm]
+        {\scriptsize\bfseries\color{spggreen} STAGE 02}\\[0.15cm]
+        {\bfseries\color{charcoal} Speed-Normalized}\\
+        {\bfseries\color{charcoal} Spectral Energy}\\[0.25cm]
         {\scriptsize $\bullet$ Welch PSD $[2, 25]\,\mathrm{Hz}$}\\
         {\scriptsize $\bullet$ ISO 8608 norm by $v^{\alpha}$}\\
         {\scriptsize $\bullet$ $\log_{10}(E_{\mathrm{Huber}} / v^{1.0})$}
       };
       \node[stage, right=0.8cm of s2] (s3) {
-        {\bfseries\color{tudblue} Stage 3}\\[0.15cm]
-        {\bfseries Robust MADN}\\
-        {\bfseries Decision Rule}\\[0.25cm]
+        {\scriptsize\bfseries\color{tudblue} STAGE 03}\\[0.15cm]
+        {\bfseries\color{charcoal} Robust MADN}\\
+        {\bfseries\color{charcoal} Decision Rule}\\[0.25cm]
         {\scriptsize $\bullet$ $\hat{\mu}_R = \mathrm{med}(E_{\mathrm{cal}})$}\\
         {\scriptsize $\bullet$ $\hat{\sigma}_R = \mathrm{madn}(E_{\mathrm{cal}})$}\\
         {\scriptsize $\bullet$ $Z_R > 3.0$ (+ Kurtosis)}
@@ -571,6 +613,7 @@
 % SLIDE 18: CONCLUSION (Matching Slide 48)
 % =========================================================================
 \begin{frame}{Conclusion}
+  \small
   {\color{tudblue}\bfseries Contributions}
   \begin{itemize}
     \item Formulated a \textbf{zero-ML}, physics-grounded road quality detector (\textbf{RS-RQI}) using only in-cabin vertical acceleration and GPS speed.
@@ -578,7 +621,7 @@
     \item Integrated window-level \textbf{Huber M-estimation}, Welch spectral band energy ($2\text{--}25\,\mathrm{Hz}$), and \textbf{MADN} calibration with Excess Kurtosis shock disambiguation.
     \item Validated across \textbf{5 real PVS datasets} (635,576 samples) against 4 classical baselines and 20-trial Monte Carlo outlier stress tests.
   \end{itemize}
-  \vspace{0.35cm}
+  \vspace{0.18cm}
   {\color{tudblue}\bfseries Findings}
   \begin{itemize}
     \item \textbf{RS-RQI} achieves \textbf{98.58\%} average Balanced Accuracy (\textbf{99.60\%} ROC-AUC), beating classical baselines by \textbf{+10.39 pp} cleanly and by \textbf{+31.5 pp} under $\sigma=20\,\mathrm{m/s^2}$ impulsive spikes.
@@ -588,17 +631,18 @@
 \end{frame}
 
 % =========================================================================
-% SLIDE 19: THANK YOU
+% SLIDE 19: THANK YOU (Dark Graphite Closing Slide)
 % =========================================================================
 \begin{frame}[plain]
   \begin{tikzpicture}[remember picture,overlay]
-    \fill[tudblue] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
+    \fill[charcoal] (current page.north west) rectangle (current page.south east);
+    \fill[tudblue] (current page.north west) rectangle ([xshift=0.28cm]current page.south west);
+    \node[anchor=center, text=white, align=center] at (current page.center) {
+      {\LARGE\bfseries Thank you for your attention!}\\[0.45cm]
+      {\color{tudblue}\rule{2.8cm}{1.2pt}}\\[0.45cm]
+      {\small\color{white!75} Questions \& Discussion}
+    };
   \end{tikzpicture}
-  \vspace{3.0cm}
-  \begin{center}
-    {\Large\bfseries Thank you for your attention!}\\[0.6cm]
-    {\small\color{spgslate} Questions \& Discussion}
-  \end{center}
 \end{frame}
 
 % =========================================================================
