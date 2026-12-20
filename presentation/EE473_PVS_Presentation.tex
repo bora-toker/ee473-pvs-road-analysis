@@ -135,7 +135,7 @@
 
 \title{Robust Road Quality \& Anomaly Detection from Passive In-Cabin Vehicular Sensors}
 \subtitle{A Pure Data Science, Spectral Physics, and M-Estimation Approach (Zero ML)}
-\author{Group Member 1, Group Member 2, Group Member 3}
+\author{Bora Toker, Efran Efe Akbuga, Berfin Canbolant}
 \institute{Department of Electrical and Electronics Engineering \\ Izmir Institute of Technology (IZTECH)}
 \date{EE 473 Data Science for Engineering Applications $\cdot$ December 2026}
 
@@ -163,20 +163,18 @@
     };
     \fill[tudblue] ([xshift=0.95cm,yshift=-5.8cm]current page.north west) rectangle ([xshift=3.4cm,yshift=-5.90cm]current page.north west);
     \node[anchor=north west, text=white!90, font=\small] at ([xshift=0.95cm,yshift=-6.2cm]current page.north west) {
-      \textit{Team Member 1, Team Member 2, Team Member 3}
+      \textit{Bora Toker, Efran Efe Akbuga, Berfin Canbolant}
     };
     \node[anchor=south west, text=white!65, font=\scriptsize] at ([xshift=0.95cm,yshift=0.65cm]current page.south west) {
       December 2026
     };
 
     % Right panel metadata
-    \node[anchor=north west, text=charcoal, text width=4.4cm, align=flush left] at ([xshift=11.25cm,yshift=-2.3cm]current page.north west) {
-      {\scriptsize\bfseries\color{tudblue} INSTITUTION}\\[0.1cm]
+    \node[anchor=north west, text=charcoal, text width=4.4cm, align=flush left] at ([xshift=11.25cm,yshift=-2.7cm]current page.north west) {
+      {\scriptsize\bfseries\color{tudblue} INSTITUTION}\\[0.12cm]
       {\small\bfseries Izmir Institute of Technology (IZTECH)}\\[0.08cm]
-      {\scriptsize\color{spgslate} Dept. of Electrical \& Electronics Engineering\\35430 Urla, Izmir, Turkey}\\[0.55cm]
-      {\scriptsize\bfseries\color{tudblue} CONTACT}\\[0.1cm]
-      {\scriptsize\texttt{team@std.iyte.edu.tr}}\\[0.55cm]
-      {\scriptsize\bfseries\color{tudblue} METHODOLOGY}\\[0.1cm]
+      {\scriptsize\color{spgslate} Dept. of Electrical \& Electronics Engineering\\35430 Urla, Izmir, Turkey}\\[0.85cm]
+      {\scriptsize\bfseries\color{tudblue} METHODOLOGY}\\[0.12cm]
       {\scriptsize\color{spgslate} Zero-ML $\cdot$ Huber M-Est.\\ISO 8608 $\cdot$ Welch PSD\\MADN Calibration}
     };
   \end{tikzpicture}
@@ -232,9 +230,9 @@
 % =========================================================================
 \begin{frame}{Motivation}{Real-world inertial signals across road textures (PVS-1)}
   \begin{center}
-    \includegraphics[width=0.92\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig01_raw_vs_clean_signal.png}
+    \includegraphics[width=0.98\textwidth,height=0.62\textheight,keepaspectratio]{figures/fig01_raw_vs_clean_signal.png}
   \end{center}
-  \vspace{-0.1cm}
+  \vspace{-0.15cm}
   \begin{challengebox}[Key Physical Observations]
     Raw $a_z$ is dominated by DC gravity ($9.81\,\mathrm{m/s^2}$), high-frequency engine noise, and vehicle speed modulation---masking true surface roughness under simple amplitude thresholds.
   \end{challengebox}
@@ -336,28 +334,40 @@
 % =========================================================================
 \begin{frame}{Preliminaries}{Classical industry baselines and their mathematical assumptions}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
+    \begin{column}{0.49\textwidth}
       {\color{tudblue}\bfseries Evaluated Classical Methods}
       \begin{enumerate}
+        \setlength\itemsep{0.25em}
+        \small
         \item \textbf{Peak-Z:} $f_1(w) = \max_t |a_z(t) - \bar{a}_z|$
         \item \textbf{RMS-3$\sigma$:} $f_2(w) = \sqrt{\frac{1}{W}\sum_{t=1}^W (a_z(t)-\bar{a}_z)^2}$
         \item \textbf{BP-ZScore:} Bandpass $[1,25]\,\mathrm{Hz}$ $\rightarrow$ window RMS
         \item \textbf{FFT-3$\sigma$:} Welch PSD integral $E_{\mathrm{BP}} = \int_{2}^{25}\! \hat{S}_{xx}(f)\,df$
       \end{enumerate}
-      \vspace{0.2cm}
-      All baselines calibrate on the first $N_{\mathrm{cal}}=40$ smooth windows via sample mean \& standard deviation:
-      \[
+      \vspace{0.1cm}
+      {\small All baselines calibrate on the first $N_{\mathrm{cal}}=40$ smooth windows via sample mean \& standard deviation:\par}
+      \vspace{-0.12cm}
+      {\small\[
         Z_{\mathrm{base}}(w) = \frac{f(w) - \mu_0}{\sigma_0} > 3.0
-      \]
+      \]}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{challengebox}[Why Classical Methods Break]
+      \begin{tcolorbox}[
+        enhanced, sharp corners,
+        colback=spgamberbg, colframe=spgamber,
+        leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+        boxsep=3pt, left=8pt, right=7pt, top=10pt, bottom=10pt,
+        before skip=2pt, after skip=2pt,
+        fontupper=\footnotesize\color{charcoal}
+      ]
+        {\bfseries\color{spgamber}\MakeUppercase{Why Classical Methods Break}:}\\[0.35em]
         \begin{itemize}
+          \setlength\itemsep{0.75em}
           \item \textbf{Zero Breakdown Point:} A single impulsive spike in calibration or test inflates $\mu_0$, $\sigma_0$, and $\sum x_i^2$.
           \item \textbf{Linear Skewness:} Raw PSD energy is heavily right-skewed ($\sigma_0$ overestimates upper tail).
           \item \textbf{Speed Blindness:} Low-speed rough driving ($15\,\mathrm{km/h}$) falls below a highway-contaminated threshold.
         \end{itemize}
-      \end{challengebox}
+      \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
@@ -469,10 +479,18 @@
       \[
         Z_R(w) = \frac{\mathrm{RS\text{-}RQI}(w) - \hat{\mu}_R}{\hat{\sigma}_R} \;\gtrless\; 3.0
       \]}
-      \vspace{0.05cm}
-      \begin{defbox}[Impulse Disambiguation]
+      \vspace{0.08cm}
+      \begin{tcolorbox}[
+        enhanced, sharp corners,
+        colback=tudlight, colframe=tudblue,
+        leftrule=3pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+        boxsep=3pt, left=8pt, right=7pt, top=7pt, bottom=7pt,
+        before skip=4pt, after skip=2pt,
+        fontupper=\footnotesize\color{charcoal}
+      ]
+        {\bfseries\color{tudblue}\MakeUppercase{Impulse Disambiguation}:}\\[0.25em]
         Excess Kurtosis $K(w) = \frac{\mu_4}{\sigma^4} - 3$ separates \textbf{localized shocks} (speed bumps) from \textbf{continuous rough surfaces}.
-      \end{defbox}
+      \end{tcolorbox}
     \end{column}
   \end{columns}
 \end{frame}
@@ -482,11 +500,11 @@
 % =========================================================================
 \begin{frame}{Experimental Results}{Non-parametric hypothesis testing across all 5 datasets}
   \begin{center}
-    \includegraphics[width=0.76\textwidth,height=0.47\textheight,keepaspectratio]{figures/fig04_hypothesis_distributions.png}
+    \includegraphics[width=0.88\textwidth,height=0.55\textheight,keepaspectratio]{figures/fig04_hypothesis_distributions.png}
   \end{center}
-  \vspace{-0.22cm}
+  \vspace{-0.25cm}
   {\scriptsize\centering \textbf{Omnibus Test:} Kruskal-Wallis $H = 2057.9$ ($p < 10^{-300}$)\par}
-  \vspace{-0.05cm}
+  \vspace{-0.12cm}
   \begin{table}
     \centering
     \scriptsize
@@ -568,14 +586,14 @@
 % =========================================================================
 \begin{frame}{Experimental Results}{Speed-regime invariance and localized shock (speed bump) separation}
   \begin{columns}[T]
-    \begin{column}{0.51\textwidth}
-      \includegraphics[width=\textwidth]{figures/fig08_speed_stratified_bars.png}
-      \vspace{0.05cm}
+    \begin{column}{0.50\textwidth}
+      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{figures/fig08_speed_stratified_bars.png}
+      \vspace{0.08cm}
       {\scriptsize $\blacktriangleright$ At low speed ($7\text{--}30\,\mathrm{km/h}$), baselines miss $26\text{--}39\%$ of rough roads; \textbf{RS-RQI catches 97.3\%} while keeping \textbf{100\% specificity} at $>50\,\mathrm{km/h}$.}
     \end{column}
-    \begin{column}{0.47\textwidth}
-      \includegraphics[width=\textwidth]{figures/fig05_kurtosis_bump_vs_rough.png}
-      \vspace{0.05cm}
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{figures/fig05_kurtosis_bump_vs_rough.png}
+      \vspace{0.08cm}
       {\scriptsize $\blacktriangleright$ Median Excess Kurtosis: Smooth $-0.07$, Cobblestone $-0.06$, vs. \textbf{Speed Bump $+0.88$} (Mann-Whitney $p = 1.67\times 10^{-9}$).}
     \end{column}
   \end{columns}
@@ -585,12 +603,12 @@
 % SLIDE 16: EXPERIMENTAL RESULTS - ROBUSTNESS STRESS TEST (Matching Slide 41)
 % =========================================================================
 \begin{frame}{Experimental Results}{Robustness study: Additive impulsive outlier stress tests}
-  {\small{\color{tudblue}\bfseries Experimental Setup} \quad $\tilde{a}_{z,i} = a_{z,i} + \sigma \cdot s_i u_i$, \; $s_i \in \{-1, +1\}$, \; $u_i \sim U(0.5, 1.0)$ (20 Monte Carlo trials per point)}
-  \vspace{0.05cm}
+  {\scriptsize{\color{tudblue}\bfseries Experimental Setup} \quad $\tilde{a}_{z,i} = a_{z,i} + \sigma \cdot s_i u_i$, \; $s_i \in \{-1, +1\}$, \; $u_i \sim U(0.5, 1.0)$ (20 Monte Carlo trials per point)}
+  \vspace{0.02cm}
   \begin{center}
-    \includegraphics[width=0.94\textwidth,height=0.47\textheight,keepaspectratio]{figures/fig06_robustness_stress_test.png}
+    \includegraphics[width=0.98\textwidth,height=0.57\textheight,keepaspectratio]{figures/fig06_robustness_stress_test.png}
   \end{center}
-  \vspace{-0.15cm}
+  \vspace{-0.18cm}
   \begin{resultbox}[Robustness Margin]
     At $\sigma = 20\,\mathrm{m/s^2}$ ($p_{\mathrm{out}}=5\%$), all 4 classical baselines collapse to random chance (\textbf{52.1\%--54.6\%}), while \textbf{RS-RQI maintains 86.06\%} (+31.5 pp). At $p_{\mathrm{out}}=20\%$ ($\sigma=12$), \textbf{RS-RQI preserves 87.38\%}.
   \end{resultbox}
@@ -601,9 +619,9 @@
 % =========================================================================
 \begin{frame}{Experimental Results}{Visual proof: Classical RMS-3$\sigma$ vs. RS-RQI under sensor spikes (\texttt{PVS\_1})}
   \begin{center}
-    \includegraphics[width=0.91\textwidth,height=0.52\textheight,keepaspectratio]{figures/fig07_visual_proof_corrupted.png}
+    \includegraphics[width=0.98\textwidth,height=0.62\textheight,keepaspectratio]{figures/fig07_visual_proof_corrupted.png}
   \end{center}
-  \vspace{-0.15cm}
+  \vspace{-0.18cm}
   \begin{resultbox}[Result]
     Impulsive sensor spikes inflate classical $\sigma_0$ and collapse degraded-road $Z$-scores into the smooth region. Huber clipping + MADN scaling in \textbf{RS-RQI} preserves a clear separation margin above $Z = 3.0$.
   \end{resultbox}
